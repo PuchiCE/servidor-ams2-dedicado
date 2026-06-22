@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMS2 Control Center</title>
+    
+    <!-- Tailwind CSS (CDN para mantenerlo ligero sin compilar) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        ams2: {
+                            dark: '#0f1115',      // Fondo app
+                            panel: '#1a1d24',     // Paneles
+                            border: '#2a2e39',    // Bordes
+                            primary: '#00e5ff',   // Cyan acentos
+                            success: '#00ff88',   // Verde online
+                            danger: '#ff3366',    // Rojo alertas
+                            text: '#e2e8f0',      // Texto principal
+                            muted: '#94a3b8'      // Texto atenuado
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-ams2-dark text-ams2-text font-sans antialiased h-screen flex overflow-hidden selection:bg-ams2-primary selection:text-ams2-dark">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="w-64 bg-ams2-panel border-r border-ams2-border flex flex-col z-10 shadow-2xl relative">
+        <div class="p-6 border-b border-ams2-border flex items-center gap-3">
+            <div class="w-8 h-8 rounded bg-gradient-to-br from-ams2-primary to-blue-600 flex items-center justify-center shadow-[0_0_10px_rgba(0,229,255,0.4)]">
+                <i class="fa-solid fa-flag-checkered text-ams2-dark"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-lg leading-tight tracking-tight text-white">AMS2</h1>
+                <p class="text-xs text-ams2-primary font-medium tracking-widest uppercase">Control Center</p>
+            </div>
+        </div>
+
+        <nav class="flex-1 p-4 space-y-2" id="sidebar-nav">
+            <button data-tab="tab-dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-md text-sm font-medium transition-colors bg-ams2-border text-white border-l-2 border-ams2-primary">
+                <i class="fa-solid fa-server w-5"></i> Dashboard
+            </button>
+            <button data-tab="tab-combos" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-md text-sm font-medium transition-colors text-ams2-muted hover:text-white hover:bg-ams2-border border-l-2 border-transparent">
+                <i class="fa-solid fa-shuffle w-5"></i> Combos & Cola
+            </button>
+            <button data-tab="tab-championships" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-md text-sm font-medium transition-colors text-ams2-muted hover:text-white hover:bg-ams2-border border-l-2 border-transparent">
+                <i class="fa-solid fa-trophy w-5"></i> Campeonatos
+            </button>
+            <button data-tab="tab-config" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-md text-sm font-medium transition-colors text-ams2-muted hover:text-white hover:bg-ams2-border border-l-2 border-transparent">
+                <i class="fa-solid fa-gear w-5"></i> Configuración
+            </button>
+            <button data-tab="tab-history" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-md text-sm font-medium transition-colors text-ams2-muted hover:text-white hover:bg-ams2-border border-l-2 border-transparent">
+                <i class="fa-solid fa-chart-line w-5"></i> Resultados
+            </button>
+        </nav>
+
+        <!-- Status Widget Sidebar -->
+        <div class="p-4 border-t border-ams2-border">
+            <div id="sidebar-server-status" class="status-offline bg-ams2-dark rounded p-3 flex items-center gap-3 border border-ams2-border">
+                <div class="indicator w-3 h-3 rounded-full"></div>
+                <div>
+                    <p class="text-xs font-semibold uppercase text-ams2-muted">Estado Servidor</p>
+                    <p class="text-sm font-bold status-text">OFFLINE</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 flex flex-col h-screen overflow-hidden relative">
+        <!-- Toast Container for Notifications -->
+        <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2"></div>
+
+        <!-- ============================================== -->
+        <!-- TAB: DASHBOARD (Console & Chat)                -->
+        <!-- ============================================== -->
+        <section id="tab-dashboard" class="tab-content h-full flex flex-col">
+            <!-- Header Bar -->
+            <header class="h-16 border-b border-ams2-border flex items-center justify-between px-6 bg-ams2-panel bg-opacity-50 backdrop-blur-sm">
+                <h2 class="text-lg font-semibold text-white">Dashboard Principal</h2>
+                <div class="flex gap-3">
+                    <button id="btn-server-start" class="btn btn-success"><i class="fa-solid fa-play"></i> Iniciar</button>
+                    <button id="btn-server-restart" class="btn btn-secondary"><i class="fa-solid fa-rotate-right"></i> Reiniciar</button>
+                    <button id="btn-server-stop" class="btn btn-danger"><i class="fa-solid fa-stop"></i> Detener</button>
+                </div>
+            </header>
+
+            <!-- Main Layout: Split Console / Moderation -->
+            <div class="flex-1 flex overflow-hidden">
+                <!-- Console Area -->
+                <div class="flex-1 flex flex-col p-6 overflow-hidden">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-semibold text-ams2-muted tracking-wider text-sm uppercase"><i class="fa-solid fa-terminal mr-2"></i> Consola en vivo</h3>
+                        <div class="flex gap-2">
+                            <span id="ws-indicator" class="text-xs flex items-center gap-2 text-ams2-muted">
+                                <div class="w-2 h-2 rounded-full bg-ams2-danger"></div> WS Desconectado
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex-1 bg-black rounded-lg border border-ams2-border overflow-hidden flex flex-col shadow-inner relative">
+                        <div id="console-output" class="flex-1 p-4 overflow-y-auto terminal-output break-words whitespace-pre-wrap">
+                            <!-- Logs will be appended here -->
+                        </div>
+                        <div class="absolute bottom-0 w-full h-8 bg-gradient-to-t from-black to-transparent pointer-events-none"></div>
+                    </div>
+                </div>
+
+                <!-- Moderation / Chat Area (Right Sidebar) -->
+                <div class="w-80 border-l border-ams2-border bg-ams2-panel flex flex-col">
+                    <div class="p-4 border-b border-ams2-border">
+                        <h3 class="font-semibold text-white"><i class="fa-solid fa-users mr-2"></i> Jugadores</h3>
+                    </div>
+                    <div class="flex-1 overflow-y-auto p-4">
+                        <!-- Placeholder for players -->
+                        <div class="text-center py-8 text-ams2-muted text-sm border border-dashed border-ams2-border rounded">
+                            <i class="fa-solid fa-server text-2xl mb-2 opacity-50"></i>
+                            <p>El servidor está offline</p>
+                        </div>
+                    </div>
+                    <div class="h-1/3 border-t border-ams2-border flex flex-col">
+                        <div class="p-3 border-b border-ams2-border bg-ams2-dark text-xs font-semibold uppercase tracking-wider text-ams2-muted">
+                            Chat del juego
+                        </div>
+                        <div class="flex-1 p-3 overflow-y-auto text-sm space-y-2" id="chat-output">
+                            <!-- Chat placeholder -->
+                        </div>
+                        <div class="p-3 border-t border-ams2-border bg-ams2-dark flex gap-2">
+                            <input type="text" placeholder="Mensaje al server..." class="premium-input text-xs py-1" disabled>
+                            <button class="btn btn-primary px-3 py-1 text-xs" disabled><i class="fa-solid fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- TAB: COMBOS (Generator & Queue)                -->
+        <!-- ============================================== -->
+        <section id="tab-combos" class="tab-content hidden h-full flex flex-col overflow-hidden">
+            <header class="h-16 border-b border-ams2-border flex items-center px-6 bg-ams2-panel bg-opacity-50 backdrop-blur-sm">
+                <h2 class="text-lg font-semibold text-white">Generador y Cola de Sesiones</h2>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-6 flex flex-col lg:flex-row gap-6">
+                <!-- Generator & Manual Form -->
+                <div class="w-full lg:w-2/5 space-y-4">
+                    <!-- Tab Selector -->
+                    <div class="flex bg-ams2-panel rounded p-1 border border-ams2-border">
+                        <button id="btn-tab-random" class="flex-1 py-2 text-sm font-semibold rounded bg-ams2-border text-white transition-colors">Modo Aleatorio</button>
+                        <button id="btn-tab-manual" class="flex-1 py-2 text-sm font-semibold rounded text-ams2-muted hover:text-white transition-colors">Modo Manual</button>
+                    </div>
+
+                    <!-- Generator Form (Random) -->
+                    <div id="form-random" class="bg-ams2-panel border border-ams2-border rounded-lg p-5 shadow-lg">
+                        <h3 class="text-md font-bold text-white mb-4 flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles text-ams2-primary"></i> Generar Combos Aleatorios</h3>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="premium-label">Cantidad a generar</label>
+                                <input type="number" id="gen-count" class="premium-input" value="3" min="1" max="10">
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="premium-label">Año Min.</label>
+                                    <input type="number" id="gen-min-year" class="premium-input" placeholder="Ej: 1990">
+                                </div>
+                                <div>
+                                    <label class="premium-label">Año Max.</label>
+                                    <input type="number" id="gen-max-year" class="premium-input" placeholder="Ej: 2024">
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="premium-label">Longitud Min. (km)</label>
+                                    <input type="number" id="gen-min-km" class="premium-input" placeholder="Ej: 3.5">
+                                </div>
+                                <div>
+                                    <label class="premium-label">Longitud Max. (km)</label>
+                                    <input type="number" id="gen-max-km" class="premium-input" placeholder="Ej: 7.0">
+                                </div>
+                            </div>
+
+                            <label class="flex items-center gap-3 p-3 border border-ams2-border rounded bg-ams2-dark cursor-pointer hover:border-ams2-primary transition-colors">
+                                <input type="checkbox" id="gen-exclude-karts" class="w-4 h-4 text-ams2-primary bg-ams2-panel border-ams2-border rounded" checked>
+                                <span class="text-sm font-medium text-white">Excluir pistas de Karts</span>
+                            </label>
+
+                            <button id="btn-generate-combos" class="btn btn-primary w-full py-3 mt-2">
+                                <i class="fa-solid fa-dice"></i> Generar Propuestas
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Manual Form (Expanded) -->
+                    <div id="form-manual" class="hidden bg-ams2-panel border border-ams2-border rounded-lg p-5 shadow-lg max-h-[calc(100vh-180px)] overflow-y-auto">
+                        <h3 class="text-md font-bold text-white mb-4 flex items-center gap-2"><i class="fa-solid fa-pen-to-square text-ams2-primary"></i> Crear Combo Manual</h3>
+                        
+                        <form id="manual-combo-form" class="space-y-4">
+                            <!-- === Circuito & Coche === -->
+                            <div>
+                                <label class="premium-label">Circuito</label>
+                                <select id="manual-circuit" class="premium-input bg-ams2-dark text-sm" required></select>
+                            </div>
+                            
+                            <div>
+                                <label class="premium-label">Clase de Vehículo</label>
+                                <select id="manual-car" class="premium-input bg-ams2-dark text-sm" required></select>
+                            </div>
+                            
+                            <!-- === Condiciones === -->
+                            <div class="section-divider">
+                                <h4><i class="fa-solid fa-cloud-sun mr-1"></i> Condiciones</h4>
+                            </div>
+                            
+                            <div>
+                                <label class="premium-label">Clima</label>
+                                <select id="manual-weather" class="premium-input bg-ams2-dark text-sm" required></select>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="premium-label">Hora del día</label>
+                                    <input type="number" id="manual-time" class="premium-input text-sm" step="0.5" value="14.0" min="0" max="23.5" required>
+                                </div>
+                                <div>
+                                    <label class="premium-label">Multip. Tiempo</label>
+                                    <select id="manual-multiplier" class="premium-input bg-ams2-dark text-sm">
+                                        <option value="1">1x</option>
+                                        <option value="2">2x</option>
+                                        <option value="5">5x</option>
+                                        <option value="10">10x</option>
+                                        <option value="25">25x</option>
+                                        <option value="60">60x</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- === Estructura de Sesiones === -->
+                            <div class="section-divider">
+                                <h4><i class="fa-solid fa-list-ol mr-1"></i> Estructura de Sesiones</h4>
+                            </div>
+
+                            <!-- Práctica -->
+                            <div id="session-practice" class="session-config-card">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-sm font-semibold text-white"><i class="fa-solid fa-road mr-2 text-ams2-primary opacity-60"></i>Práctica</span>
+                                    <label class="toggle-switch active" data-toggle="manual-has-practice">
+                                        <span class="toggle-dot"></span>
+                                    </label>
+                                </div>
+                                <input type="hidden" id="manual-has-practice" value="true">
+                                <div class="practice-duration-row">
+                                    <label class="premium-label">Duración (min)</label>
+                                    <input type="number" id="manual-practice-duration" class="premium-input text-sm" value="30" min="5" max="120">
+                                </div>
+                            </div>
+
+                            <!-- Clasificación -->
+                            <div id="session-qualify" class="session-config-card">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-sm font-semibold text-white"><i class="fa-solid fa-stopwatch mr-2 text-ams2-primary opacity-60"></i>Clasificación</span>
+                                    <label class="toggle-switch active" data-toggle="manual-has-qualify">
+                                        <span class="toggle-dot"></span>
+                                    </label>
+                                </div>
+                                <input type="hidden" id="manual-has-qualify" value="true">
+                                <div class="qualify-duration-row">
+                                    <label class="premium-label">Duración (min)</label>
+                                    <input type="number" id="manual-qualify-duration" class="premium-input text-sm" value="15" min="5" max="60">
+                                </div>
+                            </div>
+
+                            <!-- Warmup -->
+                            <div id="session-warmup" class="session-config-card disabled">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-sm font-semibold text-white"><i class="fa-solid fa-fire mr-2 text-ams2-primary opacity-60"></i>Calentamiento</span>
+                                    <label class="toggle-switch" data-toggle="manual-has-warmup">
+                                        <span class="toggle-dot"></span>
+                                    </label>
+                                </div>
+                                <input type="hidden" id="manual-has-warmup" value="false">
+                                <div class="warmup-duration-row">
+                                    <label class="premium-label">Duración (min)</label>
+                                    <input type="number" id="manual-warmup-duration" class="premium-input text-sm" value="5" min="3" max="30">
+                                </div>
+                            </div>
+
+                            <!-- Carrera -->
+                            <div class="session-config-card">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="text-sm font-semibold text-white"><i class="fa-solid fa-flag-checkered mr-2 text-ams2-primary opacity-60"></i>Carrera</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="premium-label">Tipo</label>
+                                        <select id="manual-race-type" class="premium-input bg-ams2-dark text-sm">
+                                            <option value="Laps">Vueltas</option>
+                                            <option value="Minutes">Minutos</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="premium-label" id="race-duration-label">Vueltas</label>
+                                        <input type="number" id="manual-race-duration" class="premium-input text-sm" value="10" min="1" max="999">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- === Reglas === -->
+                            <div class="section-divider">
+                                <h4><i class="fa-solid fa-scale-balanced mr-1"></i> Reglas de Carrera</h4>
+                            </div>
+
+                            <div>
+                                <label class="premium-label">Tipo de Salida</label>
+                                <select id="manual-start-type" class="premium-input bg-ams2-dark text-sm">
+                                    <option value="Standing">Parada (Standing)</option>
+                                    <option value="Rolling">Lanzada (Rolling)</option>
+                                </select>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-3 p-3 border border-ams2-border rounded bg-ams2-dark cursor-pointer hover:border-ams2-primary transition-colors">
+                                    <input type="checkbox" id="manual-formation-lap" class="w-4 h-4 text-ams2-primary bg-ams2-panel border-ams2-border rounded">
+                                    <span class="text-sm font-medium text-white">Vuelta de Formación</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 border border-ams2-border rounded bg-ams2-dark cursor-pointer hover:border-ams2-primary transition-colors">
+                                    <input type="checkbox" id="manual-mandatory-pitstop" class="w-4 h-4 text-ams2-primary bg-ams2-panel border-ams2-border rounded">
+                                    <span class="text-sm font-medium text-white">Pit Stop Obligatorio</span>
+                                </label>
+                            </div>
+
+                            <!-- === Físicas === -->
+                            <div class="section-divider">
+                                <h4><i class="fa-solid fa-sliders mr-1"></i> Simulación / Físicas</h4>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-3">
+                                <div>
+                                    <label class="premium-label">Desgaste Neumát.</label>
+                                    <select id="manual-tire-wear" class="premium-input bg-ams2-dark text-sm">
+                                        <option value="Off">Off</option>
+                                        <option value="1x" selected>1x</option>
+                                        <option value="2x">2x</option>
+                                        <option value="3x">3x</option>
+                                        <option value="5x">5x</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="premium-label">Consumo Comb.</label>
+                                    <select id="manual-fuel-consumption" class="premium-input bg-ams2-dark text-sm">
+                                        <option value="Off">Off</option>
+                                        <option value="1x" selected>1x</option>
+                                        <option value="2x">2x</option>
+                                        <option value="3x">3x</option>
+                                        <option value="5x">5x</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="premium-label">Daños</label>
+                                    <select id="manual-damage-level" class="premium-input bg-ams2-dark text-sm">
+                                        <option value="Off">Off</option>
+                                        <option value="Visual">Visual</option>
+                                        <option value="Performance" selected>Rendimiento</option>
+                                        <option value="Full">Completo</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-success w-full py-3 mt-2">
+                                <i class="fa-solid fa-check"></i> Encolar Combo
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Preview and Queue -->
+                <div class="flex-1 flex flex-col gap-6">
+                    <!-- Proposed Combos Area -->
+                    <div class="bg-ams2-panel border border-ams2-border rounded-lg p-5 flex-1 flex flex-col shadow-lg min-h-[400px]">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-md font-bold text-white"><i class="fa-solid fa-list-check text-ams2-primary mr-2"></i> Propuestas Generadas</h3>
+                            <button id="btn-clear-proposals" class="text-xs text-ams2-muted hover:text-white transition-colors"><i class="fa-solid fa-trash mr-1"></i> Limpiar</button>
+                        </div>
+                        
+                        <div id="proposals-container" class="flex-1 overflow-y-auto space-y-3 pr-2">
+                            <div class="text-center py-10 text-ams2-muted border border-dashed border-ams2-border rounded">
+                                <p>No hay propuestas. Usa el generador.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Enqueued Server Queue -->
+                    <div class="bg-ams2-panel border border-ams2-border rounded-lg p-5 flex-1 flex flex-col shadow-lg min-h-[400px]">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-md font-bold text-white"><i class="fa-solid fa-layer-group text-ams2-success mr-2"></i> Cola Activa del Servidor</h3>
+                        </div>
+                        
+                        <div id="queue-container" class="flex-1 overflow-y-auto space-y-3 pr-2">
+                            <!-- Fetched from API -->
+                            <div class="flex justify-center p-4"><i class="fa-solid fa-circle-notch fa-spin text-ams2-primary"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- TAB: CHAMPIONSHIPS                             -->
+        <!-- ============================================== -->
+        <section id="tab-championships" class="tab-content hidden h-full flex flex-col overflow-hidden">
+            <header class="h-16 border-b border-ams2-border flex items-center justify-between px-6 bg-ams2-panel bg-opacity-50 backdrop-blur-sm">
+                <h2 class="text-lg font-semibold text-white"><i class="fa-solid fa-trophy text-ams2-primary mr-2"></i> Campeonatos</h2>
+                <button id="btn-create-championship" class="btn btn-primary">
+                    <i class="fa-solid fa-plus"></i> Nuevo Campeonato
+                </button>
+            </header>
+
+            <div class="flex-1 overflow-hidden flex">
+                <!-- Championships List (Left Panel) -->
+                <div class="w-80 border-r border-ams2-border bg-ams2-panel flex flex-col">
+                    <div class="p-4 border-b border-ams2-border">
+                        <h3 class="text-sm font-bold text-ams2-muted uppercase tracking-wider">Campeonatos</h3>
+                    </div>
+                    <div id="championships-list" class="flex-1 overflow-y-auto p-4 space-y-3">
+                        <div class="text-center py-8 text-ams2-muted text-sm border border-dashed border-ams2-border rounded">
+                            <i class="fa-solid fa-trophy text-2xl mb-2 opacity-50"></i>
+                            <p>Sin campeonatos creados</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Championship Detail (Right Panel) -->
+                <div class="flex-1 flex flex-col overflow-hidden">
+                    <!-- Empty State -->
+                    <div id="champ-detail-empty" class="flex-1 flex items-center justify-center">
+                        <div class="text-center space-y-4">
+                            <i class="fa-solid fa-arrow-left text-4xl text-ams2-muted opacity-30"></i>
+                            <p class="text-ams2-muted">Selecciona o crea un campeonato</p>
+                        </div>
+                    </div>
+
+                    <!-- Detail View -->
+                    <div id="champ-detail-view" class="hidden flex-1 flex flex-col overflow-hidden">
+                        <!-- Header -->
+                        <div class="p-6 border-b border-ams2-border">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-4">
+                                    <h3 id="champ-detail-name" class="text-xl font-bold text-white">Copa GT3</h3>
+                                    <span id="champ-detail-badge" class="badge badge-draft">DRAFT</span>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button id="btn-champ-activate" class="btn btn-success text-xs hidden"><i class="fa-solid fa-play"></i> Activar</button>
+                                    <button id="btn-champ-finish" class="btn btn-primary text-xs hidden"><i class="fa-solid fa-flag-checkered"></i> Finalizar</button>
+                                    <button id="btn-champ-delete" class="btn btn-danger text-xs"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Content: Rounds + Standings -->
+                        <div class="flex-1 overflow-y-auto p-6 flex flex-col lg:flex-row gap-6">
+                            <!-- Rounds Column -->
+                            <div class="flex-1 space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="text-sm font-bold text-ams2-muted uppercase tracking-wider">Rondas</h4>
+                                    <button id="btn-add-round" class="btn btn-outline text-xs px-3 py-1"><i class="fa-solid fa-plus mr-1"></i> Añadir Ronda</button>
+                                </div>
+                                <div id="champ-rounds-list" class="space-y-2">
+                                    <!-- Rounds will be rendered here -->
+                                </div>
+                            </div>
+
+                            <!-- Standings Column -->
+                            <div class="w-full lg:w-96 bg-ams2-panel border border-ams2-border rounded-lg p-5 shadow-lg">
+                                <h4 class="text-sm font-bold text-ams2-muted uppercase tracking-wider mb-4"><i class="fa-solid fa-ranking-star text-ams2-primary mr-1"></i> Clasificación</h4>
+                                <div id="champ-standings-container">
+                                    <table class="standings-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Pos</th>
+                                                <th>Piloto</th>
+                                                <th class="text-right">Pts</th>
+                                                <th class="text-right">Rondas</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="champ-standings-body">
+                                            <tr>
+                                                <td colspan="4" class="text-center text-ams2-muted py-4">Sin resultados aún</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- TAB: CONFIGURATION                             -->
+        <!-- ============================================== -->
+        <section id="tab-config" class="tab-content hidden h-full overflow-y-auto p-6">
+            <div class="max-w-4xl mx-auto space-y-8">
+                <div>
+                    <h2 class="text-2xl font-bold text-white mb-2">Configuración del Servidor</h2>
+                    <p class="text-ams2-muted">Modifica los parámetros de <code>server.cfg</code>. Los cambios requieren reiniciar el servidor.</p>
+                </div>
+
+                <div class="bg-ams2-panel border border-ams2-border rounded-lg p-6 shadow-lg">
+                    <h3 class="text-md font-bold text-white border-b border-ams2-border pb-3 mb-5">Configuración General (server.cfg)</h3>
+                    
+                    <form id="form-server-config" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="premium-label">Nombre del Servidor (SERVER_NAME)</label>
+                                <input type="text" id="cfg-SERVER_NAME" name="SERVER_NAME" class="premium-input">
+                            </div>
+                            <div>
+                                <label class="premium-label">Contraseña (PASSWORD)</label>
+                                <input type="text" id="cfg-PASSWORD" name="PASSWORD" class="premium-input" placeholder="(Opcional)">
+                            </div>
+                            <div>
+                                <label class="premium-label">Admin Password (ADMIN_PASSWORD)</label>
+                                <input type="text" id="cfg-ADMIN_PASSWORD" name="ADMIN_PASSWORD" class="premium-input">
+                            </div>
+                            <div>
+                                <label class="premium-label">Max. Pilotos (MAX_PLAYERS)</label>
+                                <input type="number" id="cfg-MAX_PLAYERS" name="MAX_PLAYERS" class="premium-input">
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end pt-4 border-t border-ams2-border">
+                            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Guardar server.cfg</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="bg-ams2-panel border border-ams2-border rounded-lg p-6 shadow-lg opacity-50">
+                    <h3 class="text-md font-bold text-white border-b border-ams2-border pb-3 mb-5">Integración Discord Webhooks</h3>
+                    <p class="text-sm text-ams2-muted mb-4">Los webhooks se configuran desde el archivo <code>.env</code> por razones de seguridad.</p>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="premium-label">Webhook Eventos</label>
+                            <input type="text" class="premium-input" disabled placeholder="Configurado en .env">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- TAB: HISTORY / RESULTS (Esqueleto)             -->
+        <!-- ============================================== -->
+        <section id="tab-history" class="tab-content hidden h-full flex items-center justify-center">
+            <div class="text-center space-y-4">
+                <i class="fa-solid fa-person-digging text-6xl text-ams2-muted"></i>
+                <h2 class="text-2xl font-bold text-white">Módulo de Resultados en construcción</h2>
+                <p class="text-ams2-muted max-w-md mx-auto">Esta sección contendrá el parseo de logs de carrera, resultados, crónicas y envíos automatizados a Discord (Fase 5).</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================================== -->
+    <!-- DOM Templates (Hidden)                         -->
+    <!-- ============================================== -->
+    
+    <!-- Combo Proposal Card Template -->
+    <template id="tpl-combo-card">
+        <div class="combo-card bg-ams2-dark border border-ams2-border rounded p-4 relative group transition-all hover:border-ams2-primary">
+            <div class="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                <button class="btn-action-enqueue w-8 h-8 rounded bg-ams2-success text-ams2-dark flex items-center justify-center hover:scale-110 transition-transform" title="Encolar">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+                <button class="btn-action-delete w-8 h-8 rounded bg-ams2-border text-white flex items-center justify-center hover:bg-ams2-danger hover:scale-110 transition-transform" title="Eliminar propuesta">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </div>
+            
+            <div class="alert-banner hidden mb-3 text-xs font-bold text-ams2-danger tracking-widest bg-ams2-danger bg-opacity-10 py-1 px-2 rounded inline-block border border-ams2-danger">
+                <i class="fa-solid fa-triangle-exclamation mr-1"></i> REVISAR LUCES
+            </div>
+
+            <h4 class="font-bold text-white text-lg mb-1 tpl-circuit">Circuit Name</h4>
+            <div class="flex items-center gap-2 mb-3">
+                <span class="bg-ams2-panel px-2 py-1 rounded text-sm text-ams2-primary font-mono tpl-cars">Cars</span>
+            </div>
+            
+            <!-- Row 1: Conditions -->
+            <div class="combo-detail-grid mb-2">
+                <div class="detail-item"><i class="fa-solid fa-cloud"></i> <span class="tpl-weather">Clear</span></div>
+                <div class="detail-item"><i class="fa-regular fa-clock"></i> <span class="tpl-time">14.0h</span></div>
+                <div class="detail-item"><i class="fa-solid fa-forward"></i> <span class="tpl-multiplier">1x</span></div>
+                <div class="detail-item"><i class="fa-solid fa-flag-checkered"></i> <span class="tpl-race">10 Vueltas</span></div>
+            </div>
+            <!-- Row 2: Sessions & Rules -->
+            <div class="combo-detail-grid">
+                <div class="detail-item"><i class="fa-solid fa-road"></i> <span class="tpl-sessions">P/Q/R</span></div>
+                <div class="detail-item"><i class="fa-solid fa-traffic-light"></i> <span class="tpl-start">Standing</span></div>
+                <div class="detail-item"><i class="fa-solid fa-gas-pump"></i> <span class="tpl-physics">1x/1x</span></div>
+                <div class="detail-item"><i class="fa-solid fa-car-burst"></i> <span class="tpl-damage">Perf.</span></div>
+            </div>
+        </div>
+    </template>
+    
+    <!-- Queue Card Template -->
+    <template id="tpl-queue-card">
+        <div class="bg-ams2-dark border-l-4 border-ams2-success rounded p-4 relative group transition-all">
+            <div class="flex items-start justify-between">
+                <div class="flex-1">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-sm font-bold bg-ams2-border px-3 py-1 rounded-full text-white tpl-pos">#1</span>
+                        <h4 class="font-bold text-white text-base tpl-circuit">Circuit</h4>
+                        <span class="alert-icon hidden text-ams2-danger text-xs font-bold" title="Requiere faros"><i class="fa-solid fa-triangle-exclamation"></i> LUCES</span>
+                    </div>
+                    <p class="text-sm text-ams2-muted mb-1"><span class="tpl-cars">Cars</span></p>
+                    <div class="flex flex-wrap gap-3 text-xs text-ams2-muted">
+                        <span><i class="fa-solid fa-cloud mr-1"></i><span class="tpl-weather">Clear</span></span>
+                        <span><i class="fa-regular fa-clock mr-1"></i><span class="tpl-time">14h</span></span>
+                        <span><i class="fa-solid fa-flag-checkered mr-1"></i><span class="tpl-race">10 Vueltas</span></span>
+                        <span><i class="fa-solid fa-road mr-1"></i><span class="tpl-sessions">P/Q/R</span></span>
+                        <span><i class="fa-solid fa-traffic-light mr-1"></i><span class="tpl-start">Standing</span></span>
+                    </div>
+                </div>
+                <button class="btn-action-delete w-8 h-8 rounded text-ams2-muted hover:text-ams2-danger transition-colors" title="Eliminar de la cola">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </div>
+        </div>
+    </template>
+
+    <!-- Add Round Modal -->
+    <div id="modal-add-round" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60 backdrop-blur-sm">
+        <div class="bg-ams2-panel border border-ams2-border rounded-lg p-6 w-full max-w-lg shadow-2xl">
+            <h3 class="text-lg font-bold text-white mb-4"><i class="fa-solid fa-plus text-ams2-primary mr-2"></i> Añadir Ronda al Campeonato</h3>
+            <form id="form-add-round" class="space-y-4">
+                <div>
+                    <label class="premium-label">Combo de la Cola (ID)</label>
+                    <select id="round-combo-select" class="premium-input bg-ams2-dark text-sm"></select>
+                </div>
+                <div>
+                    <label class="premium-label">Número de Ronda</label>
+                    <input type="number" id="round-number" class="premium-input text-sm" value="1" min="1" max="99">
+                </div>
+                <div class="flex gap-3 justify-end pt-2">
+                    <button type="button" id="btn-cancel-add-round" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn btn-success"><i class="fa-solid fa-check mr-1"></i> Añadir</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Championship Modal -->
+    <div id="modal-create-champ" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60 backdrop-blur-sm">
+        <div class="bg-ams2-panel border border-ams2-border rounded-lg p-6 w-full max-w-md shadow-2xl">
+            <h3 class="text-lg font-bold text-white mb-4"><i class="fa-solid fa-trophy text-ams2-primary mr-2"></i> Crear Campeonato</h3>
+            <form id="form-create-champ" class="space-y-4">
+                <div>
+                    <label class="premium-label">Nombre del Campeonato</label>
+                    <input type="text" id="champ-name-input" class="premium-input" placeholder="Ej: Copa GT3 de Primavera" required>
+                </div>
+                <div class="flex gap-3 justify-end pt-2">
+                    <button type="button" id="btn-cancel-create-champ" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn btn-success"><i class="fa-solid fa-check mr-1"></i> Crear</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application Scripts -->
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/server.js"></script>
+    <script src="/static/js/combos.js"></script>
+    <script src="/static/js/championships.js"></script>
+    <script src="/static/js/config.js"></script>
+</body>
+</html>

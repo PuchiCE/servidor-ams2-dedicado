@@ -1,0 +1,188 @@
+[
+  {
+    "name": "GT3",
+    "category": "GT",
+    "has_headlights": true,
+    "is_active": true
+  },
+  {
+    "name": "GT4",
+    "category": "GT",
+    "has_headlights": true,
+    "is_active": true
+  },
+  {
+    "name": "GTE",
+    "category": "GT",
+    "has_headlights": true,
+    "is_active": true
+  },
+  {
+    "name": "P1 (LMP1)",
+    "category": "Prototipo",
+    "has_headlights": true,
+    "is_active": true
+  },
+  {
+    "name": "P2 (LMP2)",
+    "category": "Prototipo",
+    "has_headlights": true,
+    "is_active": true
+  },
+  {
+    "name": "Ginetta GT5",
+    "category": "GT",
+    "has_headlights": true,
+    "is_active": true
+  },
+  {
+    "name": "Ginetta GT4",
+    "category": "GT",
+    "has_headlights": true,
+    "is_active": true
+  },
+  {
+    "name": "Stock Car Pro",
+    "category": "Stock",
+    "has_headlights": true,
+    "is_active": true
+  },
+  {
+    "name": "Stock Car Light",
+    "category": "Stock",
+    "has_headlights": true,
+    "is_active": true
+  },
+  {
+    "name": "Copa Uno",
+    "category": "Touring",
+    "has_headlights": true,
+    "is_active": true
+  },
+  {
+    "name": "Copa Montana",
+    "category": "Touring",
+    "has_headlights": true,
+    "is_active": true
+  },
+  {
+    "name": "Sprint Race",
+    "category": "Touring",
+    "has_headlights": true,
+    "is_active": true
+  },
+  {
+    "name": "Stadium Super Trucks",
+    "category": "Truck",
+    "has_headlights": true,
+    "is_active": true
+  },
+  {
+    "name": "Formula Trainer",
+    "category": "Formula",
+    "has_headlights": false,
+    "is_active": true
+  },
+  {
+    "name": "Formula Trainer Advanced",
+    "category": "Formula",
+    "has_headlights": false,
+    "is_active": true
+  },
+  {
+    "name": "Formula 3",
+    "category": "Formula",
+    "has_headlights": false,
+    "is_active": true
+  },
+  {
+    "name": "Formula V10 Gen 1",
+    "category": "Formula",
+    "has_headlights": false,
+    "is_active": true
+  },
+  {
+    "name": "Formula V10 Gen 2",
+    "category": "Formula",
+    "has_headlights": false,
+    "is_active": true
+  },
+  {
+    "name": "Formula Classic Gen 1",
+    "category": "Formula Clásica",
+    "has_headlights": false,
+    "is_active": true
+  },
+  {
+    "name": "Formula Classic Gen 2",
+    "category": "Formula Clásica",
+    "has_headlights": false,
+    "is_active": true
+  },
+  {
+    "name": "Formula Classic Gen 3",
+    "category": "Formula Clásica",
+    "has_headlights": false,
+    "is_active": true
+  },
+  {
+    "name": "Formula Retro Gen 1",
+    "category": "Formula Clásica",
+    "has_headlights": false,
+    "is_active": true
+  },
+  {
+    "name": "Formula Retro Gen 2",
+    "category": "Formula Clásica",
+    "has_headlights": false,
+    "is_active": true
+  },
+  {
+    "name": "Formula HiTech",
+    "category": "Formula",
+    "has_headlights": false,
+    "is_active": true
+  },
+  {
+    "name": "SuperKart",
+    "category": "Kart",
+    "has_headlights": false,
+    "is_active": true
+  },
+  {
+    "name": "Opala Stock",
+    "category": "Stock Clásico",
+    "has_headlights": true,
+    "is_active": true
+  },
+  {
+    "name": "Opala Rally",
+    "category": "Stock Clásico",
+    "has_headlights": true,
+    "is_active": true
+  },
+  {
+    "name": "Caterham Academy",
+    "category": "Single Seater",
+    "has_headlights": false,
+    "is_active": true
+  },
+  {
+    "name": "Caterham Supersport",
+    "category": "Single Seater",
+    "has_headlights": false,
+    "is_active": true
+  },
+  {
+    "name": "Radical SR8",
+    "category": "Prototipo",
+    "has_headlights": true,
+    "is_active": true
+  },
+  {
+    "name": "Copa HB 20",
+    "category": "Touring",
+    "has_headlights": true,
+    "is_active": true
+  }
+]

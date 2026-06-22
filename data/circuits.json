@@ -1,0 +1,346 @@
+[
+  {
+    "name": "Interlagos GP",
+    "country": "Brasil",
+    "length_km": 4.309,
+    "year": 1984,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Brands Hatch GP",
+    "country": "Reino Unido",
+    "length_km": 3.908,
+    "year": 1960,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Brands Hatch Indy",
+    "country": "Reino Unido",
+    "length_km": 1.929,
+    "year": 1954,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Monza",
+    "country": "Italia",
+    "length_km": 5.793,
+    "year": 1955,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Spa-Francorchamps",
+    "country": "Bélgica",
+    "length_km": 7.004,
+    "year": 1979,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Sebring International",
+    "country": "Estados Unidos",
+    "length_km": 6.019,
+    "year": 1950,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Nürburgring GP",
+    "country": "Alemania",
+    "length_km": 5.148,
+    "year": 1984,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Silverstone GP",
+    "country": "Reino Unido",
+    "length_km": 5.891,
+    "year": 2011,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Silverstone National",
+    "country": "Reino Unido",
+    "length_km": 2.638,
+    "year": 1975,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Donington Park GP",
+    "country": "Reino Unido",
+    "length_km": 4.023,
+    "year": 1985,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Donington Park National",
+    "country": "Reino Unido",
+    "length_km": 3.149,
+    "year": 1985,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Oulton Park",
+    "country": "Reino Unido",
+    "length_km": 2.692,
+    "year": 1953,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Snetterton 300",
+    "country": "Reino Unido",
+    "length_km": 2.969,
+    "year": 2011,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Daytona Road Course",
+    "country": "Estados Unidos",
+    "length_km": 5.730,
+    "year": 1959,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Daytona Oval",
+    "country": "Estados Unidos",
+    "length_km": 4.023,
+    "year": 1959,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Cascavel",
+    "country": "Brasil",
+    "length_km": 2.496,
+    "year": 1980,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Curitiba",
+    "country": "Brasil",
+    "length_km": 3.287,
+    "year": 1982,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Velopark",
+    "country": "Brasil",
+    "length_km": 1.959,
+    "year": 2007,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Londrina",
+    "country": "Brasil",
+    "length_km": 3.250,
+    "year": 1990,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Goiânia",
+    "country": "Brasil",
+    "length_km": 2.996,
+    "year": 1974,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Campo Grande",
+    "country": "Brasil",
+    "length_km": 1.997,
+    "year": 2003,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Guaporé",
+    "country": "Brasil",
+    "length_km": 2.300,
+    "year": 1985,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Tarumã",
+    "country": "Brasil",
+    "length_km": 3.032,
+    "year": 1971,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Autodromo de Potrero de los Funes",
+    "country": "Argentina",
+    "length_km": 6.280,
+    "year": 2019,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Autodromo Oscar Alfredo Gálvez",
+    "country": "Argentina",
+    "length_km": 6.154,
+    "year": 1952,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Lemans Circuit de la Sarthe",
+    "country": "Francia",
+    "length_km": 13.626,
+    "year": 1929,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Imola",
+    "country": "Italia",
+    "length_km": 4.959,
+    "year": 1972,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Kyalami",
+    "country": "Sudáfrica",
+    "length_km": 4.261,
+    "year": 1967,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Laguna Seca",
+    "country": "Estados Unidos",
+    "length_km": 3.602,
+    "year": 1957,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Watkins Glen",
+    "country": "Estados Unidos",
+    "length_km": 5.435,
+    "year": 1948,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Road America",
+    "country": "Estados Unidos",
+    "length_km": 6.515,
+    "year": 1955,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Hockenheimring GP",
+    "country": "Alemania",
+    "length_km": 4.574,
+    "year": 2002,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Montreal (Circuit Gilles Villeneuve)",
+    "country": "Canadá",
+    "length_km": 4.361,
+    "year": 1978,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Bathurst Mount Panorama",
+    "country": "Australia",
+    "length_km": 6.213,
+    "year": 1938,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Portimão",
+    "country": "Portugal",
+    "length_km": 4.653,
+    "year": 2008,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Catalunya",
+    "country": "España",
+    "length_km": 4.655,
+    "year": 1991,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Mugello",
+    "country": "Italia",
+    "length_km": 5.245,
+    "year": 1974,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Jerez de la Frontera",
+    "country": "España",
+    "length_km": 4.423,
+    "year": 1985,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Zandvoort",
+    "country": "Países Bajos",
+    "length_km": 4.259,
+    "year": 1948,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Zolder",
+    "country": "Bélgica",
+    "length_km": 4.011,
+    "year": 1963,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "Suzuka",
+    "country": "Japón",
+    "length_km": 5.807,
+    "year": 1962,
+    "is_kart": false,
+    "is_active": true
+  },
+  {
+    "name": "AutoKart Indoor",
+    "country": "Brasil",
+    "length_km": 0.560,
+    "year": 2015,
+    "is_kart": true,
+    "is_active": true
+  },
+  {
+    "name": "Kartódromo de Birigui",
+    "country": "Brasil",
+    "length_km": 0.820,
+    "year": 2000,
+    "is_kart": true,
+    "is_active": true
+  }
+]

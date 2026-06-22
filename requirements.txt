@@ -1,0 +1,35 @@
+# ====================================================
+# AMS2 Control Center — Dependencias Python
+# Compatible con Python 3.14+
+# ====================================================
+
+# Framework web asíncrono
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+
+# ORM y base de datos async
+sqlalchemy>=2.0.30
+aiosqlite>=0.20.0
+
+# Variables de entorno
+python-dotenv>=1.0.1
+
+# Cliente HTTP async (para Discord webhooks)
+httpx>=0.27.0
+
+# Lectura/escritura de archivos async
+aiofiles>=23.2.1
+
+# Pydantic — usar versiones >= 2.12 que tienen soporte para Python 3.14
+pydantic>=2.12.0
+pydantic-settings>=2.5.0
+
+# Templates Jinja2 (para servir el frontend)
+jinja2>=3.1.4
+
+# Soporte para WebSockets en Uvicorn (incluido en uvicorn[standard])
+websockets>=12.0
+
+# Tests
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
